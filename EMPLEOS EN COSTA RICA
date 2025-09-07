@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>EMPLEOS EN COSTA RICA</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; cursor: pointer; }
+    input, select, button { margin: 5px; padding: 5px; }
+  </style>
+  <script>
+    let asc = true;
+    function filterTable() {
+      const search = document.getElementById("search").value.toLowerCase();
+      const prov = document.getElementById("provincia").value.toLowerCase();
+      const rows = document.querySelectorAll("#jobs tbody tr");
+      rows.forEach(row => {
+        const txt = row.innerText.toLowerCase();
+        const provCell = row.cells[1].innerText.toLowerCase();
+        row.style.display = (txt.includes(search) && (prov === "" || provCell.includes(prov))) ? "" : "none";
+      });
+    }
+    function sortTable() {
+      const tbody = document.querySelector("#jobs tbody");
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+      rows.sort((a, b) => {
+        const nameA = a.cells[0].innerText.toLowerCase();
+        const nameB = b.cells[0].innerText.toLowerCase();
+        return asc ? nameA.localeCompare(nameB) : nameB.localeCompare(nameA);
+      });
+      asc = !asc;
+      rows.forEach(r => tbody.appendChild(r));
+    }
+  </script>
+</head>
+<body>
+  <h1>EMPLEOS EN COSTA RICA</h1>
+  <p>Ofertas actualizadas automáticamente.</p>
+
+  <input id="search" type="search" placeholder="Buscar..." oninput="filterTable()" />
+  <select id="provincia" onchange="filterTable()">
+    <option value="">Todas provincias</option>
+    <option value="san josé">San José</option>
+    <option value="alajuela">Alajuela</option>
+    <option value="cartago">Cartago</option>
+    <option value="heredia">Heredia</option>
+    <option value="guanacaste">Guanacaste</option>
+    <option value="puntarenas">Puntarenas</option>
+    <option value="limón">Limón</option>
+  </select>
+  <button onclick="sortTable()">Ordenar A↔Z</button>
+
+  <table id="jobs">
+    <thead>
+      <tr><th>Empresa</th><th>Provincia</th><th>Puesto</th><th>Salario</th><th>Contrato</th><th>Aplicar</th></tr>
+    </thead>
+    <tbody>
+      <!-- Aquí el script Python insertará las filas -->
+    </tbody>
+  </table>
+</body>
+</html>
